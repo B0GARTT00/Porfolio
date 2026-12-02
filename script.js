@@ -24,7 +24,9 @@ const revealElements = document.querySelectorAll(
 );
 revealElements.forEach((element) => element.classList.add("reveal"));
 
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const supportsIntersectionObserver = "IntersectionObserver" in window;
+if (prefersReducedMotion || !supportsIntersectionObserver) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 } else {
   const revealObserver = new IntersectionObserver(
@@ -39,4 +41,26 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("Intersec
     { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
   );
   revealElements.forEach((element) => revealObserver.observe(element));
+}
+
+const previewVideo = document.querySelector(".project-preview-video");
+if (previewVideo) {
+  previewVideo.addEventListener("error", () => {
+    console.error("Smart Buy project preview failed to load.", previewVideo.error);
+  });
+}
+
+if (previewVideo && !prefersReducedMotion && supportsIntersectionObserver) {
+  const previewObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.play().catch((error) => {
+          console.error("Smart Buy project preview failed to play.", error);
+        });
+      } else {
+        entry.target.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  previewObserver.observe(previewVideo);
 }
