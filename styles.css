@@ -33,6 +33,15 @@ button { font: inherit; }
 
 .hero { position: relative; min-height: 635px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-top: 17px; }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 30px; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: rise-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-projects { animation: rise-in .7s .14s cubic-bezier(.2, .7, .2, 1) both; }
+  .scroll-cue { animation: rise-in .6s .3s ease both; }
+}
 .eyebrow { color: #a7aa9e; font: 10px/1.5 var(--mono); letter-spacing: 1.15px; }
 .hero .eyebrow { display: flex; align-items: center; gap: 10px; }
 .status-dot { width: 7px; height: 7px; background: var(--lime); border-radius: 50%; display: inline-block; box-shadow: 0 0 12px rgba(215,255,99,.58); }
@@ -159,6 +168,13 @@ h1, h2, h3, p { margin-top: 0; }
 .site-footer { min-height: 83px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-mark { font-size: 29px; }.site-footer p { margin: 0; color: #82867b; font-size: 10px; }.footer-links { display: flex; gap: 20px; font: 8px var(--mono); color: #a6a99f; }.copyright { color: #75796e; font: 8px var(--mono); }
 
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+.project-card:nth-child(2), .stack-card:nth-child(2) { transition-delay: .08s; }
+.project-card:nth-child(3), .stack-card:nth-child(3) { transition-delay: .16s; }
+.project-card:nth-child(4), .stack-card:nth-child(4) { transition-delay: .24s; }
+.project-card:nth-child(5) { transition-delay: .32s; }
+
 @media (max-width: 900px) {
   .section-wrap, .site-header { width: min(100% - 56px, 720px); }
   .hero { min-height: 590px; grid-template-columns: 1.05fr .95fr; }
@@ -192,4 +208,6 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .hero-copy, .hero-projects, .scroll-cue { animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
