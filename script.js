@@ -48,6 +48,17 @@ if (previewVideo) {
   previewVideo.addEventListener("error", () => {
     console.error("Smart Buy project preview failed to load.", previewVideo.error);
   });
+
+  const showPreviewFrame = () => {
+    if (Number.isFinite(previewVideo.duration)) {
+      previewVideo.currentTime = Math.min(0.15, previewVideo.duration / 2);
+    }
+  };
+  if (previewVideo.readyState >= HTMLMediaElement.HAVE_METADATA) {
+    showPreviewFrame();
+  } else {
+    previewVideo.addEventListener("loadedmetadata", showPreviewFrame, { once: true });
+  }
 }
 
 if (previewVideo && !prefersReducedMotion && supportsIntersectionObserver) {
