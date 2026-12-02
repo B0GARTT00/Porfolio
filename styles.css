@@ -107,8 +107,8 @@ h1, h2, h3, p { margin-top: 0; }
 .smart-buy-video-visual .portfolio-index { z-index: 2; padding: 7px 9px; background: rgba(0,0,0,.62); }
 .smart-buy-video-visual .visual-corner { z-index: 2; }
 .portfolio-index { position: absolute; z-index: 2; top: 20px; left: 22px; color: var(--lime); font: 9px var(--mono); letter-spacing: .8px; }
-.portfolio-visual-stride .portfolio-index { color: #51536a; }
-.portfolio-visual-acadex .portfolio-index { color: #426d69; }
+.portfolio-visual-stride .portfolio-index { color: #a7b3db; }
+.portfolio-visual-acadex .portfolio-index { color: #8ee4cc; }
 .portfolio-visual-leak .portfolio-index { color: #8ce2d7; }
 .portfolio-visual-smart-buy .portfolio-index { color: #ffc080; }
 .portfolio-visual strong { position: relative; z-index: 1; font: 600 clamp(23px, 3vw, 35px)/1.1 var(--display); letter-spacing: -1.5px; }
