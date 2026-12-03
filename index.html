@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
     <script src="script.js?v=3" defer></script>
   </head>
   <body>
@@ -78,25 +78,27 @@
 
           <figure class="hero-showcase">
             <div class="showcase-heading">
-              <span>PROJECT PREVIEW</span>
+              <span>FEATURED PROJECT</span>
               <span>01 <i>/</i> 05</span>
             </div>
-            <div class="showcase-screen">
-              <video
-                class="project-preview-video"
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="Smart Buy mobile app demonstration"
-              >
-                <source src="assets/smart-buy-demo.mp4" type="video/mp4" />
-              </video>
-              <span class="showcase-screen-label">SMART BUY <i>·</i> MOBILE APP</span>
+            <div class="showcase-screen showcase-stride">
+              <div class="showcase-stride-brand">
+                <img src="assets/stride-logo.png" alt="" decoding="async" />
+                <div>
+                  <span>MOBILE FITNESS</span>
+                  <strong>StrideQuest</strong>
+                  <p>Move with purpose.</p>
+                </div>
+              </div>
+              <ul class="showcase-stride-features" aria-label="StrideQuest features">
+                <li>GPS activities</li>
+                <li>Quests + progression</li>
+                <li>Offline sync</li>
+              </ul>
             </div>
             <figcaption class="showcase-caption">
-              <span>Grocery lists, budgets, and spending — in a real project preview.</span>
-              <a href="https://github.com/B0GARTT00/Smart-Buy" target="_blank" rel="noreferrer">
+              <span>Activity tracking, quests, progression, and friendly competition.</span>
+              <a href="https://github.com/B0GARTT00/StrideQuest-V2" target="_blank" rel="noreferrer">
                 View project <span aria-hidden="true">↗</span>
               </a>
             </figcaption>
@@ -136,6 +138,106 @@
           </div>
 
           <div class="project-grid">
+            <article class="project-card project-featured project-stride" id="stridequest">
+              <a
+                class="project-media media-stride"
+                href="https://github.com/B0GARTT00/StrideQuest-V2"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open the StrideQuest repository"
+              >
+                <span class="media-label">FEATURED PROJECT <i>·</i> MOBILE FITNESS</span>
+                <img src="assets/stride-logo.png" alt="" loading="lazy" decoding="async" />
+                <span class="featured-media-note" aria-hidden="true">MOVE <i>·</i> QUEST <i>·</i> PROGRESS</span>
+                <span class="media-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="project-content">
+                <div class="featured-kicker"><span>FEATURED PROJECT</span><span>01 / 05</span></div>
+                <div class="project-heading">
+                  <div>
+                    <span class="project-number">01</span>
+                    <h3>StrideQuest</h3>
+                  </div>
+                  <p>
+                    A fitness app that turns activity tracking into quests, progression, and
+                    friendly competition.
+                  </p>
+                </div>
+                <ul class="project-highlights" aria-label="Key features">
+                  <li>GPS activities</li>
+                  <li>Offline sync</li>
+                  <li>Quests &amp; progression</li>
+                </ul>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>React Native</li><li>Expo</li><li>Firebase</li>
+                </ul>
+              </div>
+              <details class="case-study">
+                  <summary>Explore case study <span aria-hidden="true">+</span></summary>
+                  <div class="case-study-body">
+                    <div class="case-study-grid">
+                      <section>
+                        <h4>Overview &amp; problem</h4>
+                        <p>
+                          StrideQuest pairs activity tracking with game-like milestones to give
+                          fitness sessions a sense of progression.
+                        </p>
+                      </section>
+                      <section>
+                        <h4>Objective</h4>
+                        <p>
+                          Support outdoor and indoor workouts while giving users reasons to
+                          return through quests and shared progress.
+                        </p>
+                      </section>
+                      <section>
+                        <h4>My role</h4>
+                        <p>
+                          Mobile application development across activity, progression, and
+                          community flows.
+                        </p>
+                      </section>
+                      <section>
+                        <h4>Architecture &amp; stack</h4>
+                        <p>
+                          React Native with Expo, Firebase services, local AsyncStorage, and a
+                          Leaflet map view for routes.
+                        </p>
+                      </section>
+                      <section>
+                        <h4>Implemented features</h4>
+                        <ul>
+                          <li>GPS run, walk, and cycling sessions</li>
+                          <li>Timed indoor activities and route visualization</li>
+                          <li>Offline activity capture with later sync</li>
+                          <li>XP, levels, quests, leaderboards, and guilds</li>
+                        </ul>
+                      </section>
+                      <section>
+                        <h4>Technical decisions</h4>
+                        <p>
+                          Offline capture and synchronization are part of the documented
+                          activity flow, alongside Firebase-backed social features.
+                        </p>
+                      </section>
+                      <section>
+                        <h4>Interface preview</h4>
+                        <p>
+                          The portfolio uses the original app mark; the public repository does
+                          not include product screenshots.
+                        </p>
+                      </section>
+                      <section>
+                        <h4>Source</h4>
+                        <a href="https://github.com/B0GARTT00/StrideQuest-V2" target="_blank" rel="noreferrer">
+                          Repository and feature notes <span aria-hidden="true">↗</span>
+                        </a>
+                      </section>
+                    </div>
+                  </div>
+              </details>
+            </article>
+
             <article class="project-card project-clinicka">
               <a
                 class="project-media media-clinicka"
@@ -156,7 +258,7 @@
               <div class="project-content">
                 <div class="project-heading">
                   <div>
-                    <span class="project-number">01</span>
+                    <span class="project-number">02</span>
                     <h3>CLINICKA</h3>
                   </div>
                   <p>
@@ -227,99 +329,6 @@
                         <h4>Source</h4>
                         <a href="https://github.com/B0GARTT00/CLINICKA" target="_blank" rel="noreferrer">
                           Repository and architecture notes <span aria-hidden="true">↗</span>
-                        </a>
-                      </section>
-                    </div>
-                  </div>
-                </details>
-              </div>
-            </article>
-
-            <article class="project-card project-stride">
-              <a
-                class="project-media media-stride"
-                href="https://github.com/B0GARTT00/StrideQuest-V2"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open the Stride Quest repository"
-              >
-                <span class="media-label">MOBILE APPLICATION <i>·</i> FITNESS</span>
-                <img src="assets/stride-logo.png" alt="" loading="lazy" decoding="async" />
-                <span class="media-arrow" aria-hidden="true">↗</span>
-              </a>
-              <div class="project-content">
-                <div class="project-heading">
-                  <div>
-                    <span class="project-number">02</span>
-                    <h3>StrideQuest</h3>
-                  </div>
-                  <p>
-                    A fitness app that turns activity tracking into quests, progression, and
-                    friendly competition.
-                  </p>
-                </div>
-                <ul class="tech-list" aria-label="Technologies">
-                  <li>React Native</li><li>Expo</li><li>Firebase</li>
-                </ul>
-                <details class="case-study">
-                  <summary>Explore case study <span aria-hidden="true">+</span></summary>
-                  <div class="case-study-body">
-                    <div class="case-study-grid">
-                      <section>
-                        <h4>Overview &amp; problem</h4>
-                        <p>
-                          StrideQuest pairs activity tracking with game-like milestones to give
-                          fitness sessions a sense of progression.
-                        </p>
-                      </section>
-                      <section>
-                        <h4>Objective</h4>
-                        <p>
-                          Support outdoor and indoor workouts while giving users reasons to
-                          return through quests and shared progress.
-                        </p>
-                      </section>
-                      <section>
-                        <h4>My role</h4>
-                        <p>
-                          Mobile application development across activity, progression, and
-                          community flows.
-                        </p>
-                      </section>
-                      <section>
-                        <h4>Architecture &amp; stack</h4>
-                        <p>
-                          React Native with Expo, Firebase services, local AsyncStorage, and a
-                          Leaflet map view for routes.
-                        </p>
-                      </section>
-                      <section>
-                        <h4>Implemented features</h4>
-                        <ul>
-                          <li>GPS run, walk, and cycling sessions</li>
-                          <li>Timed indoor activities and route visualization</li>
-                          <li>Offline activity capture with later sync</li>
-                          <li>XP, levels, quests, leaderboards, and guilds</li>
-                        </ul>
-                      </section>
-                      <section>
-                        <h4>Technical decisions</h4>
-                        <p>
-                          Offline capture and synchronization are part of the documented
-                          activity flow, alongside Firebase-backed social features.
-                        </p>
-                      </section>
-                      <section>
-                        <h4>Interface preview</h4>
-                        <p>
-                          The portfolio currently includes the original app mark; the public
-                          repository does not include product screenshots.
-                        </p>
-                      </section>
-                      <section>
-                        <h4>Source</h4>
-                        <a href="https://github.com/B0GARTT00/StrideQuest-V2" target="_blank" rel="noreferrer">
-                          Repository and feature notes <span aria-hidden="true">↗</span>
                         </a>
                       </section>
                     </div>
