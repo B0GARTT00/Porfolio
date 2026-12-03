@@ -393,6 +393,10 @@ img, video { display: block; max-width: 100%; }
   min-height: 190px;
   border-right: 1px solid var(--border);
 }
+.project-grid:has(.project-card:not(.project-featured) .case-study[open])
+  > .project-card:not(.project-featured) {
+  align-self: start;
+}
 .project-grid > .project-card.project-leak .project-media {
   min-height: 0;
   height: 100%;
