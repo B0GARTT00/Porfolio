@@ -3,29 +3,46 @@ document.documentElement.classList.add("js");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
 
-menuToggle.addEventListener("click", () => {
-  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  navigation.classList.toggle("is-open", !isExpanded);
-});
-
-navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
+if (menuToggle && navigation) {
+  const closeNavigation = () => {
     menuToggle.setAttribute("aria-expanded", "false");
     navigation.classList.remove("is-open");
-  }
-});
+  };
 
-document.querySelector("#current-year").textContent = String(new Date().getFullYear());
-document.querySelector("#hero-year").textContent = String(new Date().getFullYear());
+  menuToggle.addEventListener("click", () => {
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+    navigation.classList.toggle("is-open", !isExpanded);
+  });
+
+  navigation.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeNavigation();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeNavigation();
+      menuToggle.focus();
+    }
+  });
+}
+
+const currentYear = document.querySelector("#current-year");
+if (currentYear) currentYear.textContent = String(new Date().getFullYear());
+
+const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+const observedSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
 
 const revealElements = document.querySelectorAll(
-  ".work-section .section-heading, .project-card, .about-mark, .about-copy, .stack-heading, .stack-card, .contact-inner",
+  ".section-heading, .project-card, .about-index, .about-copy, .skill-group, .contact-inner",
 );
 revealElements.forEach((element) => element.classList.add("reveal"));
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const supportsIntersectionObserver = "IntersectionObserver" in window;
+
 if (prefersReducedMotion || !supportsIntersectionObserver) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 } else {
@@ -43,35 +60,57 @@ if (prefersReducedMotion || !supportsIntersectionObserver) {
   revealElements.forEach((element) => revealObserver.observe(element));
 }
 
-const previewVideo = document.querySelector(".project-preview-video");
-if (previewVideo) {
-  previewVideo.addEventListener("error", () => {
-    console.error("Smart Buy project preview failed to load.", previewVideo.error);
+if (supportsIntersectionObserver) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const currentSection = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!currentSection) return;
+
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === `#${currentSection.target.id}`) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.2, 0.5] },
+  );
+  observedSections.forEach((section) => sectionObserver.observe(section));
+}
+
+const previewVideos = Array.from(document.querySelectorAll(".project-preview-video"));
+previewVideos.forEach((video) => {
+  video.addEventListener("error", () => {
+    console.error("Project preview video failed to load.", video.error);
   });
 
   const showPreviewFrame = () => {
-    if (Number.isFinite(previewVideo.duration)) {
-      previewVideo.currentTime = Math.min(0.15, previewVideo.duration / 2);
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      video.currentTime = Math.min(0.15, video.duration / 2);
     }
   };
-  if (previewVideo.readyState >= HTMLMediaElement.HAVE_METADATA) {
+
+  if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
     showPreviewFrame();
   } else {
-    previewVideo.addEventListener("loadedmetadata", showPreviewFrame, { once: true });
+    video.addEventListener("loadedmetadata", showPreviewFrame, { once: true });
   }
-}
+});
 
-if (previewVideo && !prefersReducedMotion && supportsIntersectionObserver) {
+if (previewVideos.length && !prefersReducedMotion && supportsIntersectionObserver) {
   const previewObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.play().catch((error) => {
-          console.error("Smart Buy project preview failed to play.", error);
+          console.error("Project preview video failed to play.", error);
         });
       } else {
         entry.target.pause();
       }
     });
   }, { threshold: 0.35 });
-  previewObserver.observe(previewVideo);
+  previewVideos.forEach((video) => previewObserver.observe(video));
 }
