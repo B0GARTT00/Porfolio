@@ -422,7 +422,7 @@ img, video { display: block; max-width: 100%; }
 .media-acadex { background: #10191c; }
 .media-acadex img { width: min(68%, 180px); height: auto; padding: 0; }
 .media-leak { background: #1a1916; }
-.media-leak img { width: min(68%, 170px); height: auto; padding: 0; }
+.media-leak img { width: min(78%, 190px); height: auto; padding: 0; }
 .media-smart-buy { background: #070908; }
 .project-media:hover img { transform: scale(1.035); }
 .project-media video { position: absolute; inset: 0; }
@@ -431,9 +431,14 @@ img, video { display: block; max-width: 100%; }
   z-index: 2;
   top: 16px;
   left: 17px;
+  right: 42px;
+  max-width: calc(100% - 59px);
+  overflow: hidden;
   color: var(--muted);
   font: 8px var(--mono);
   letter-spacing: .65px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .media-label i { color: var(--lime); font-style: normal; }
 .media-arrow {
