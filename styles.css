@@ -856,6 +856,13 @@ img, video { display: block; max-width: 100%; }
   .site-footer p { text-align: right; line-height: 1.5; }
   .copyright { text-align: right; }
 }
+@media (min-width: 621px) {
+  .project-grid > .project-card:not(.project-featured):has(.case-study[open]) > .project-media {
+    height: 190px;
+    min-height: 190px;
+    align-self: start;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
