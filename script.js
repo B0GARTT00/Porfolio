@@ -43,6 +43,55 @@ revealElements.forEach((element) => element.classList.add("reveal"));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const supportsIntersectionObserver = "IntersectionObserver" in window;
 
+if (!prefersReducedMotion && Element.prototype.animate) {
+  document.querySelectorAll(".case-study").forEach((details) => {
+    const summary = details.querySelector("summary");
+    const body = details.querySelector(".case-study-body");
+    if (!summary || !body) return;
+
+    let targetOpen = details.open;
+    let animation;
+    let bodyAnimation;
+
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      targetOpen = !targetOpen;
+
+      const startHeight = details.getBoundingClientRect().height;
+      if (animation) animation.cancel();
+      if (bodyAnimation) bodyAnimation.cancel();
+      if (targetOpen) details.open = true;
+
+      const border = parseFloat(getComputedStyle(details).borderTopWidth)
+        + parseFloat(getComputedStyle(details).borderBottomWidth);
+      const endHeight = targetOpen
+        ? details.scrollHeight + border
+        : summary.getBoundingClientRect().height + border;
+
+      details.style.overflow = "hidden";
+      animation = details.animate(
+        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+        { duration: 420, easing: "cubic-bezier(.2, .7, .2, 1)" },
+      );
+      bodyAnimation = body.animate(
+        targetOpen
+          ? [{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "translateY(0)" }]
+          : [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-8px)" }],
+        { duration: 300, easing: "ease-out" },
+      );
+
+      const currentAnimation = animation;
+      currentAnimation.onfinish = () => {
+        if (animation !== currentAnimation) return;
+        if (!targetOpen) details.open = false;
+        details.style.height = "";
+        details.style.overflow = "";
+        animation = null;
+      };
+    });
+  });
+}
+
 if (prefersReducedMotion || !supportsIntersectionObserver) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 } else {
