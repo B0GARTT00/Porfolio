@@ -484,6 +484,13 @@ img, video { display: block; max-width: 100%; }
   font: 600 clamp(21px, 2.2vw, 27px)/1.08 var(--display);
   letter-spacing: -.045em;
 }
+.project-client {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .2px;
+}
 .project-heading p {
   max-width: 280px;
   margin: 3px 0 0;
@@ -847,8 +854,8 @@ img, video { display: block; max-width: 100%; }
   .project-highlights { gap: 8px; margin-top: 16px; }
   .project-highlights li { font-size: 7px; }
   .featured-kicker { margin-bottom: 15px; }
-  .project-leak .project-heading { display: flex; }
-  .project-leak .project-heading p { margin-top: 3px; }
+  .project-leak .project-heading { display: block; }
+  .project-leak .project-heading p { max-width: 520px; margin-top: 8px; }
   .tech-list { margin-top: 13px; }
   .case-study { margin-top: 15px; }
   .case-study-grid { grid-template-columns: 1fr; gap: 16px; }
