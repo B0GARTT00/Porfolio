@@ -666,6 +666,7 @@ img, video { display: block; max-width: 100%; }
 }
 .contact-inner h2 span { color: var(--muted); }
 .contact-copy { margin: 0; color: var(--muted); font-size: 13px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .contact-link {
   display: inline-flex;
   align-items: center;
